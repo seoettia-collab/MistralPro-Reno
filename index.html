@@ -136,12 +136,21 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
 .section{padding:96px 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
 .link-gold{font-size:15px;color:var(--gold-deep);border-bottom:1px solid var(--gold)}
-.grid-travaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));border-top:1px solid var(--rule)}
-.travail{display:flex;flex-direction:column;gap:10px;padding:28px 28px 32px 0;border-bottom:1px solid var(--rule)}
+.grid-travaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.travail{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 24px 26px;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:4px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.travail:hover,.travail:focus-within{border-color:var(--gold);box-shadow:0 10px 28px -14px rgba(32,31,29,.35);transform:translateY(-2px)}
+.travail .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.travail .ico{display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold-deep)}
+.travail .ico svg{width:30px;height:30px;flex:none}
 .travail .n{font-family:var(--serif);font-size:16px;color:var(--gold-deep);font-feature-settings:"tnum" 1}
-.travail h3{font-size:26px;line-height:1.15}
-.travail p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
-.travail .go{font-size:14px;color:var(--gold-deep)}
+.travail h3{font-size:26px;line-height:1.15;margin:0}
+.travail h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+.travail h3 a::after{content:"→";margin-left:.3em;color:var(--gold-deep);display:inline-block;transition:transform .2s}
+.travail h3 a:hover{color:var(--gold-deep);text-decoration-thickness:2px}
+.travail h3 a:hover::after{transform:translateX(4px)}
+.travail p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2);flex:1}
+.travail .go{align-self:flex-start;margin-top:6px;font-size:14px;color:var(--gold-deep);border:1px solid var(--gold);padding:7px 14px;border-radius:2px}
+.travail .go:hover{background:var(--gold);color:#fff}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding-bottom:96px}
 .photos figure{margin:0}
 .photos .plate{aspect-ratio:3/4}
@@ -197,8 +206,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
 .faq details[open] summary span{transform:rotate(45deg)}
 .faq p{margin:12px 0 0;color:var(--ink-2);max-width:60ch}
 .liens-projets{display:flex;flex-wrap:wrap;gap:10px}
-.liens-projets a{border:1px solid var(--rule);padding:10px 16px;border-radius:2px;font-family:var(--serif);font-size:19px}
-.liens-projets a:hover{border-color:var(--gold)}
+.liens-titre{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin:40px 0 14px}
+.liens-projets a{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--gold);padding:10px 16px;border-radius:2px;font-family:var(--serif);font-size:19px;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 55%,transparent);text-underline-offset:5px}
+.liens-projets a:hover{background:var(--gold);border-color:var(--gold);color:#fff;text-decoration-color:#fff}
 .lp-promesse{font-size:19px!important;line-height:1.6;opacity:.9}
 @media(max-width:600px){.btn{white-space:normal;text-align:center}}
 @media(max-width:600px){.topbar span{display:none}.topbar{justify-content:flex-end;padding:6px 0}.site-header{padding:12px 0 16px;row-gap:10px}.site-nav .btn{display:none}.site-nav{gap:20px}.brand b{font-size:22px}}
@@ -259,15 +269,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
         <a href="travaux.html" class="link-gold">Tous nos travaux →</a>
       </div>
       <div class="grid-travaux">
-        <a class="travail" href="/estimation-projet.html?projet=renovation-complete"><span class="n">01</span><h3>Rénovation complète</h3><p>Un logement repris entièrement, de la démolition aux finitions.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=maison-appartement"><span class="n">02</span><h3>Rénovation de maison ou d’appartement</h3><p>Une ou plusieurs pièces remises à neuf, réseaux compris.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=extension"><span class="n">03</span><h3>Extension</h3><p>Gagner des mètres carrés au sol, en continuité avec l’existant.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=surelevation"><span class="n">04</span><h3>Surélévation</h3><p>Créer un niveau supplémentaire ou aménager les combles.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=salle-de-bain"><span class="n">05</span><h3>Salle de bain</h3><p>Douche, baignoire, sanitaires et revêtements, clés en main.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=cuisine"><span class="n">06</span><h3>Cuisine</h3><p>Réseaux, électricité, revêtements et pose du mobilier.</p><span class="go">Demander un devis →</span></a>
-        <a class="travail" href="/estimation-projet.html?projet=amenagement"><span class="n">07</span><h3>Aménagement intérieur</h3><p>Cloisons, rangements, redistribution des pièces.</p><span class="go">Demander un devis →</span></a>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M14 20v-5h-4v5"/><path d="M17 3.5l2.5 2.5-3 3"/></svg></span><span class="n">01</span></div><h3><a href="/services/renovation-appartement.html">Rénovation complète</a></h3><p>Un logement repris entièrement, de la démolition aux finitions.</p><a class="go" href="/estimation-projet.html?projet=renovation-complete" aria-label="Demander un devis : Rénovation complète">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6"/><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1M17 13h0M17 17h0"/><path d="M8 21v-3h2v3"/></svg></span><span class="n">02</span></div><h3><a href="/travaux.html">Rénovation de maison ou d’appartement</a></h3><p>Une ou plusieurs pièces remises à neuf, réseaux compris.</p><a class="go" href="/estimation-projet.html?projet=maison-appartement" aria-label="Demander un devis : Rénovation de maison ou d’appartement">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l7-6 7 6"/><path d="M4 11v9h10v-9"/><path d="M14 20h7v-6h-7"/><path d="M19 4v5M16.5 6.5h5"/></svg></span><span class="n">03</span></div><h3><a href="/services/extension.html">Extension</a></h3><p>Gagner des mètres carrés au sol, en continuité avec l’existant.</p><a class="go" href="/estimation-projet.html?projet=extension" aria-label="Demander un devis : Extension">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h16v8z"/><path d="M6 13V9h12v4" stroke-dasharray="2 2"/><path d="M12 7V2M9.5 4.5L12 2l2.5 2.5"/></svg></span><span class="n">04</span></div><h3><a href="/services/extension.html">Surélévation</a></h3><p>Créer un niveau supplémentaire ou aménager les combles.</p><a class="go" href="/estimation-projet.html?projet=surelevation" aria-label="Demander un devis : Surélévation">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="M7 20l-1 2M17 20l1 2"/><path d="M12 6.5h2"/></svg></span><span class="n">05</span></div><h3><a href="/services/salle-de-bain.html">Salle de bain</a></h3><p>Douche, baignoire, sanitaires et revêtements, clés en main.</p><a class="go" href="/estimation-projet.html?projet=salle-de-bain" aria-label="Demander un devis : Salle de bain">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 14h18"/><path d="M8 10V8h8v2"/><path d="M9 4c0 1 1 1 1 2M13 4c0 1 1 1 1 2"/><path d="M7 17h2"/></svg></span><span class="n">06</span></div><h3><a href="/services/cuisine.html">Cuisine</a></h3><p>Réseaux, électricité, revêtements et pose du mobilier.</p><a class="go" href="/estimation-projet.html?projet=cuisine" aria-label="Demander un devis : Cuisine">Demander un devis</a></div>
+        <div class="travail"><div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M12 3v8M12 15v6M3 12h5"/><path d="M15 15l4 4"/><path d="M14 18h4v-4"/></svg></span><span class="n">07</span></div><h3><a href="/services/platrerie.html">Aménagement intérieur</a></h3><p>Cloisons, rangements, redistribution des pièces.</p><a class="go" href="/estimation-projet.html?projet=amenagement" aria-label="Demander un devis : Aménagement intérieur">Demander un devis</a></div>
       </div>
-      <div class="liens-projets" style="margin-top:28px"><a href="/services/renovation-appartement.html">Rénovation d’appartement à Paris →</a><a href="/blog/prix-renovation-appartement-paris-2026.html">Prix d’une rénovation d’appartement à Paris en 2026 →</a><a href="/renovation-appartement-haussmannien-paris.html">Rénovation d’appartement haussmannien →</a><a href="/services/salle-de-bain.html">Entreprise de rénovation de salle de bain →</a><a href="/services/bureaux-commerces.html">Bureaux et locaux commerciaux →</a></div>
+      <p class="liens-titre">Pour aller plus loin</p>
+      <div class="liens-projets"><a href="/services/renovation-appartement.html">Rénovation d’appartement à Paris →</a><a href="/blog/prix-renovation-appartement-paris-2026.html">Prix d’une rénovation d’appartement à Paris en 2026 →</a><a href="/renovation-appartement-haussmannien-paris.html">Rénovation d’appartement haussmannien →</a><a href="/services/salle-de-bain.html">Entreprise de rénovation de salle de bain →</a><a href="/services/bureaux-commerces.html">Bureaux et locaux commerciaux →</a></div>
     </section>
     <section class="photos" aria-label="Chantiers récents">
       <figure><div class="plate"><img src="/images/opt/refonte-salle-eau-combles-1200.webp" srcset="/images/opt/refonte-salle-eau-combles-640.webp 640w, /images/opt/refonte-salle-eau-combles-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 50vw" alt="Salle d’eau sous combles" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>Salle d’eau sous combles</figcaption></figure>
