@@ -75,12 +75,21 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
 .section{padding:96px 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
 .link-gold{font-size:15px;color:var(--gold-deep);border-bottom:1px solid var(--gold)}
-.grid-travaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));border-top:1px solid var(--rule)}
-.travail{display:flex;flex-direction:column;gap:10px;padding:28px 28px 32px 0;border-bottom:1px solid var(--rule)}
+.grid-travaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.travail{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 24px 26px;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:4px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.travail:hover,.travail:focus-within{border-color:var(--gold);box-shadow:0 10px 28px -14px rgba(32,31,29,.35);transform:translateY(-2px)}
+.travail .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.travail .ico{display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold-deep)}
+.travail .ico svg{width:30px;height:30px;flex:none}
 .travail .n{font-family:var(--serif);font-size:16px;color:var(--gold-deep);font-feature-settings:"tnum" 1}
-.travail h3{font-size:26px;line-height:1.15}
-.travail p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
-.travail .go{font-size:14px;color:var(--gold-deep)}
+.travail h3{font-size:26px;line-height:1.15;margin:0;font-weight:700}
+.travail h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+.travail h3 a::after{content:"→";margin-left:.3em;color:var(--gold-deep);display:inline-block;transition:transform .2s}
+.travail h3 a:hover{color:var(--gold-deep);text-decoration-thickness:2px}
+.travail h3 a:hover::after{transform:translateX(4px)}
+.travail p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2);flex:1}
+.travail .go{align-self:flex-start;margin-top:6px;font-size:14px;color:var(--gold-deep);border:1px solid var(--gold);padding:7px 14px;border-radius:2px}
+.travail .go:hover{background:var(--gold);color:#fff}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding-bottom:96px}
 .photos figure{margin:0}
 .photos .plate{aspect-ratio:3/4}
@@ -136,8 +145,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
 .faq details[open] summary span{transform:rotate(45deg)}
 .faq p{margin:12px 0 0;color:var(--ink-2);max-width:60ch}
 .liens-projets{display:flex;flex-wrap:wrap;gap:10px}
-.liens-projets a{border:1px solid var(--rule);padding:10px 16px;border-radius:2px;font-family:var(--serif);font-size:19px}
-.liens-projets a:hover{border-color:var(--gold)}
+.liens-titre{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin:40px 0 14px}
+.liens-projets a{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--gold);padding:10px 16px;border-radius:2px;font-family:var(--serif);font-size:19px;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 55%,transparent);text-underline-offset:5px}
+.liens-projets a:hover{background:var(--gold);border-color:var(--gold);color:#fff;text-decoration-color:#fff}
 .lp-promesse{font-size:19px!important;line-height:1.6;opacity:.9}
 @media(max-width:600px){.btn{white-space:normal;text-align:center}}
 @media(max-width:600px){.topbar span{display:none}.topbar{justify-content:flex-end;padding:6px 0}.site-header{padding:12px 0 16px;row-gap:10px}.site-nav .btn{display:none}.site-nav{gap:20px}.brand b{font-size:22px}}
