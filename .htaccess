@@ -10,6 +10,10 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\.mistralpro-reno\.fr$ [NC]
 RewriteRule ^ https://www.mistralpro-reno.fr%{REQUEST_URI} [L,R=301,NE]
 
+# Mistral Devis (Gérant 05/12/2026) : lien de téléchargement des devis envoyé par SMS.
+# https://www.mistralpro-reno.fr/d/<jeton> -> le PDF servi par le logiciel devis.
+RewriteRule ^d/([A-Za-z0-9_-]{8,40})$ https://mistral-devis.onrender.com/d/$1 [R=302,L,NE]
+
 # Browsers also request the conventional root icon when no page icon is cached.
 RedirectMatch 301 ^/favicon\.ico$ /images/favicon.ico
 
