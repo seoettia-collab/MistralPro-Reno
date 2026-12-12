@@ -10,9 +10,9 @@ function finishRequest($code, $data = ['success'=>false]) {
 if (!function_exists('curl_init') || !function_exists('mail')) finishRequest(503);
 if ($_SERVER['REQUEST_METHOD'] === 'GET') finishRequest(200, ['ready'=>true]);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') finishRequest(405);
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$origin = (isset($_SERVER['HTTP_ORIGIN'])?$_SERVER['HTTP_ORIGIN']:'');
 if (!in_array($origin, ['https://www.mistralpro-reno.fr','https://mistralpro-reno.fr'], true)) finishRequest(403);
-if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') finishRequest(415);
+if (strtolower(trim(explode(';', (isset($_SERVER['CONTENT_TYPE'])?$_SERVER['CONTENT_TYPE']:''))[0])) !== 'application/json') finishRequest(415);
 $raw = file_get_contents('php://input', false, null, 0, 8193);
 if (strlen($raw)>8192) finishRequest(413);
 $p = json_decode($raw,true);
@@ -40,8 +40,8 @@ curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>json_encode($lead)
 $result=json_decode((string)curl_exec($ch),true);
 $status=curl_getinfo($ch,CURLINFO_HTTP_CODE);
 if (in_array($status,[400,403,413,415,429],true)) finishRequest($status);
-if ($status<200 || $status>=300 || ($result['success']??false)!==true || ($result['stored']??false)!==true || ($result['receipt']??null)!==$id) finishRequest(502);
-if (($result['duplicate']??true)===false) {
+if ($status<200 || $status>=300 || ((isset($result['success'])?$result['success']:false))!==true || ((isset($result['stored'])?$result['stored']:false))!==true || ((isset($result['receipt'])?$result['receipt']:null))!==$id) finishRequest(502);
+if (((isset($result['duplicate'])?$result['duplicate']:true))===false) {
     $text=$detail."\r\nCode postal : ".$p['code_postal']."\r\nTelephone : ".$phone."\r\nReference : ".$id;
     if (!@mail('contact@mistralpro-reno.fr','Demande de rappel - site Neuilly',$text,"From: Mistral Pro Reno <contact@mistralpro-reno.fr>\r\nContent-Type: text/plain; charset=UTF-8")) error_log('MPR Neuilly: mail indisponible, demande enregistree dans le CRM');
 }
