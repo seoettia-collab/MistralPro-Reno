@@ -115,6 +115,17 @@ def indexable(page, redirects):
     return 'noindex' not in page.meta.get('robots', '').lower() and '/' + page.path not in redirects
 
 
+# Only confirmed significant content changes. Leave undated pages alone.
+LAST_MODIFIED = {
+    'index.html': '2026-12-12',
+    'services.html': '2026-12-12',
+    'services/peinture.html': '2026-12-12',
+    'services/platrerie.html': '2026-12-12',
+    'services/plomberie.html': '2026-12-12',
+    'services/electricite.html': '2026-12-12',
+}
+
+
 def sitemap_text(pages):
     ET.register_namespace('', NS)
     ET.register_namespace('xhtml', XHTML)
@@ -122,10 +133,11 @@ def sitemap_text(pages):
     for p in pages:
         node = ET.SubElement(root, '{' + NS + '}url')
         ET.SubElement(node, '{' + NS + '}loc').text = p.canonicals[0]
+        if p.path in LAST_MODIFIED:
+            ET.SubElement(node, '{' + NS + '}lastmod').text = LAST_MODIFIED[p.path]
         for language, href in p.alternates:
             ET.SubElement(node, '{' + XHTML + '}link', {'rel': 'alternate', 'hreflang': language, 'href': href})
     ET.indent(root, space='  ')
-    # Omit lastmod rather than advertising guessed or mechanically bumped dates.
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding='unicode') + '\n'
 
 
