@@ -4,7 +4,7 @@
 var UNKNOWN='Je ne sais pas';
 var PARIS_CP=/^750(0[1-9]|1\d|20)$|^75116$/,IDF_CP=/^(75|77|78|91|92|93|94|95)\d{3}$/;
 var CHOICES={
- travaux:['Rénovation complète','Salle de bain','Cuisine','Peinture','Autres travaux',UNKNOWN],
+ travaux:['Rénovation complète','Salle de bain','Cuisine','Peinture','Plaquiste','Plomberie','Électricité','Autres travaux',UNKNOWN],
  surface:['Moins de 20 m²','20 à 40 m²','40 à 70 m²','70 à 100 m²','Plus de 100 m²',UNKNOWN],
  pieces:['Séjour','Chambre(s)','Cuisine','Salle de bain','WC','Entrée / couloir','Tout le logement',UNKNOWN],
  nature:['Rénovation lourde (démolition, réseaux)','Rafraîchissement (peinture, sols)','Remplacement d’équipements',UNKNOWN],
@@ -29,7 +29,13 @@ function stepErrors(step,s,z){var e={};
  if(step===3){var c=s.contact;if(!c.first_name.trim())e.first_name='Indiquez votre prénom.';if(!c.last_name.trim())e.last_name='Indiquez votre nom.';if(!phoneOk(c.phone))e.phone='Téléphone français à 10 chiffres, ex. 06 12 34 56 78.';if(!emailOk(c.email))e.email='Adresse e-mail invalide.';if(!c.address.trim())e.address='Indiquez l’adresse du chantier.';var pe2=postalError(c.postal_code,z);if(pe2)e.postal_code=pe2;else{var ce=cityError(c.postal_code,c.city);if(ce)e.city=ce;}}
  return e;}
 function ready(s,z){return [1,2,3].every(function(n){return !Object.keys(stepErrors(n,s,z)).length;});}
-function answers(s){return{travaux:s.travaux.slice(),pieces:s.pieces.slice(),nature:s.nature,surface:s.surface,demarrage:s.demarrage,details:String(s.details||'').trim()};}
+function answers(s){
+ // Preserve the existing server categories and carry the selected trades in the description.
+ var trades=s.travaux.filter(function(v){return ['Plaquiste','Plomberie','Électricité'].indexOf(v)>=0;});
+ var jobs=s.travaux.filter(function(v){return trades.indexOf(v)<0;});
+ if(trades.length && jobs.indexOf('Autres travaux')<0)jobs.push('Autres travaux');
+ var prefix=trades.length?trades.join(', ')+' — ':'';
+ return{travaux:jobs,pieces:s.pieces.slice(),nature:s.nature,surface:s.surface,demarrage:s.demarrage,details:(prefix+String(s.details||'').trim()).replace(/ — $/,'')};}
 function contactPayload(c){var out={};['first_name','last_name','phone','email','address','postal_code','city'].forEach(function(k){out[k]=String(c[k]||'').trim();});return out;}
 function confirmed(session,receipt){return !!(session&&receipt&&receipt.stored===true&&receipt.receipt===session.session_id);}
 function fingerprint(c){return JSON.stringify([c.first_name,c.last_name,c.phone,c.email,c.address,c.postal_code,c.city].map(function(v){return String(v||'').trim().toLowerCase();}));}
