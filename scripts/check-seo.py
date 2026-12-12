@@ -104,7 +104,7 @@ def public_paths():
     for directory in ('blog', 'services', 'zh', 'devis-travaux'):
         candidates.extend((ROOT / directory).rglob('*.html'))
     return sorted(str(p.relative_to(ROOT)) for p in candidates
-                  if p.name != 'TEMPLATE.html' and not p.name.startswith('google'))
+                  if not p.name.startswith('google'))
 
 
 def redirect_map():
@@ -117,6 +117,8 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'renovation-val-de-marne.html': '2026-12-12',
+    'renovation-seine-et-marne.html': '2026-12-12',
     'zones-intervention.html': '2026-12-12',
     'renovation-hauts-de-seine.html': '2026-12-12',
     'renovation-seine-saint-denis.html': '2026-12-12',
@@ -200,8 +202,8 @@ def check(write=False, inventory=None):
     for p in active:
         if p.path != 'index.html' and not incoming[p.path]:
             errors.append(f'{p.path}: indexable page has no internal inbound link')
-    if not re.search(r'<Files\s+"TEMPLATE\.html">\s*Header always set X-Robots-Tag "noindex, nofollow"', (ROOT / '.htaccess').read_text()):
-        errors.append('Publishing template lacks its own HTTP noindex rule')
+    if 'blog/TEMPLATE.html' in paths or (ROOT / 'blog/TEMPLATE.html').exists():
+        errors.append('Do not publish the editorial template in blog/')
     if errors:
         for error in sorted(set(errors)):
             print('ERROR:', error)

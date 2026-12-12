@@ -2,6 +2,8 @@
 # CANONICAL URLS - HTTPS, www and directory index
 # =========================================
 RewriteEngine On
+# Refuse any residual copy of the retired editorial template.
+RewriteRule ^blog/TEMPLATE\.html$ - [R=404,L,NC]
 # Only redirect explicit index.html requests, never Apache's internal index lookup.
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
 RewriteRule ^(.*/)?index\.html$ https://www.mistralpro-reno.fr/$1 [L,R=301]
@@ -38,6 +40,7 @@ Redirect 301 /metiers/platrerie.html /services/platrerie.html
 Redirect 301 /metiers/peinture.html /services/peinture.html
 Redirect 301 /metiers/carrelage.html /services/carrelage.html
 Redirect 301 /metiers/menuiserie.html /services/menuiserie.html
+Redirect 301 /renovation-complete-paris.html /services/renovation-appartement.html
 Redirect 301 /cost_calculator.html /estimation-projet.html
 Redirect 301 /landing.html /estimation-projet.html
 Redirect 301 /contact.html /estimation-projet.html
