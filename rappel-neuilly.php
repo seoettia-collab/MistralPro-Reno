@@ -29,7 +29,9 @@ if (!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-
     || !preg_match('/^[1-9][0-9]{0,3}$/D',$p['surface'])
     || !in_array($p['bien'], ['Appartement','Maison','Autre bien'],true)) finishRequest(400);
 // Existing requests without an origin page keep their payload hash.
-$pages=['neuilly-sur-seine'=>'Neuilly-sur-Seine','neuilly-sur-marne'=>'Neuilly-sur-Marne','paris-17'=>'Paris 17e'];
+$pages=['neuilly-sur-seine'=>'Neuilly-sur-Seine','neuilly-sur-marne'=>'Neuilly-sur-Marne','paris-17'=>'Paris 17e',
+    'paris-8'=>'Paris 8e','levallois-perret'=>'Levallois-Perret','boulogne-billancourt'=>'Boulogne-Billancourt',
+    'hauts-de-seine'=>'Hauts-de-Seine','seine-saint-denis'=>'Seine-Saint-Denis'];
 $key=isset($p['page'])?$p['page']:'neuilly-sur-seine';
 if (!is_string($key) || !isset($pages[$key])) finishRequest(400);
 $city=$pages[$key];
