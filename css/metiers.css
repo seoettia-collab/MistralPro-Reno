@@ -1,0 +1,32 @@
+/* Les neuf corps d’état sur l’accueil et la page Nos métiers. */
+main .metiers, main .grid-metiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 16px;
+}
+.split[aria-labelledby="metiers-title"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+main .metiers a {
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.grid-metiers .go { margin-top: auto; }
+
+@media (min-width: 768px) {
+  main .metiers, main .grid-metiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  main .metiers, main .grid-metiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .split[aria-labelledby="metiers-title"] {
+    grid-template-columns: 31% minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: center;
+  }
+}
