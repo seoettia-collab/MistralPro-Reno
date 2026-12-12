@@ -28,8 +28,14 @@ if (!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-
     || !preg_match('/^(?:75|77|78|91|92|93|94|95)[0-9]{3}$/D',$p['code_postal'])
     || !preg_match('/^[1-9][0-9]{0,3}$/D',$p['surface'])
     || !in_array($p['bien'], ['Appartement','Maison','Autre bien'],true)) finishRequest(400);
-$detail='Demande de rappel sous 48 h - page Neuilly-sur-Seine - '.$p['bien'].' - '.$p['surface'].' m2';
-$lead=['submission_id'=>$id,'nom'=>'Rappel site Neuilly','telephone'=>$phone,
+// Existing requests without an origin page keep their payload hash.
+$pages=['neuilly-sur-seine'=>'Neuilly-sur-Seine','neuilly-sur-marne'=>'Neuilly-sur-Marne','paris-17'=>'Paris 17e'];
+$key=isset($p['page'])?$p['page']:'neuilly-sur-seine';
+if (!is_string($key) || !isset($pages[$key])) finishRequest(400);
+$city=$pages[$key];
+$label=($key==='neuilly-sur-seine')?'Neuilly':$city;
+$detail='Demande de rappel sous 48 h - page '.$city.' - '.$p['bien'].' - '.$p['surface'].' m2';
+$lead=['submission_id'=>$id,'nom'=>'Rappel site '.$label,'telephone'=>$phone,
        'code_postal'=>$p['code_postal'],'travaux'=>['Rénovation'],'message'=>$detail];
 foreach (['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','ad_group_id','ad_id'] as $key) {
     if (isset($p[$key]) && is_string($p[$key]) && strlen($p[$key])<=150 && !preg_match('/[[:cntrl:]]/',$p[$key])) $lead[$key]=$p[$key];
@@ -43,6 +49,6 @@ if (in_array($status,[400,403,413,415,429],true)) finishRequest($status);
 if ($status<200 || $status>=300 || ((isset($result['success'])?$result['success']:false))!==true || ((isset($result['stored'])?$result['stored']:false))!==true || ((isset($result['receipt'])?$result['receipt']:null))!==$id) finishRequest(502);
 if (((isset($result['duplicate'])?$result['duplicate']:true))===false) {
     $text=$detail."\r\nCode postal : ".$p['code_postal']."\r\nTelephone : ".$phone."\r\nReference : ".$id;
-    if (!@mail('contact@mistralpro-reno.fr','Demande de rappel - site Neuilly',$text,"From: Mistral Pro Reno <contact@mistralpro-reno.fr>\r\nContent-Type: text/plain; charset=UTF-8")) error_log('MPR Neuilly: mail indisponible, demande enregistree dans le CRM');
+    if (!@mail('contact@mistralpro-reno.fr','Demande de rappel - site '.$city,$text,"From: Mistral Pro Reno <contact@mistralpro-reno.fr>\r\nContent-Type: text/plain; charset=UTF-8")) error_log('MPR Neuilly: mail indisponible, demande enregistree dans le CRM');
 }
 finishRequest(200,['success'=>true,'stored'=>true,'receipt'=>$id]);
