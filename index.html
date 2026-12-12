@@ -311,6 +311,21 @@ a.btn[href*="wa.me"]::before{
 }
 @media(prefers-reduced-motion:reduce){
   main .travail:is(:hover,:focus-within){transform:none}
+}
+
+/* Sur petit écran, laisser les actions du bandeau visibles avant le défilement. */
+@supports (animation-timeline:scroll()) {
+  @media(max-width:760px) {
+    @keyframes mpr-cta-mobile {
+      from {visibility:hidden}
+      to {visibility:visible}
+    }
+    body:has(#page-content .page-hero) .sticky-cta {
+      animation:mpr-cta-mobile 1s steps(1,end) both;
+      animation-timeline:scroll(root);
+      animation-range:0px 65svh;
+    }
+  }
 }</style>
 <style>.quick-trades{padding-block:32px}.quick-trades h2{margin-bottom:20px}.trade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.trade-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px}.trade-grid b{display:block;font:normal 27px/1.1 var(--serif);margin:12px 0 5px}.trade-grid span{font-size:14px;color:var(--gold-deep)}.trade-grid a:hover span{text-decoration:underline}@media(max-width:760px){.trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.trade-grid b{font-size:23px}.trade-grid span{font-size:13px}.site-header .social-links{display:none!important}}</style></head>
 <body>

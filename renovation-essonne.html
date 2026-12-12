@@ -249,6 +249,21 @@ a.btn[href*="wa.me"]::before{
 @media(prefers-reduced-motion:reduce){
   main .travail:is(:hover,:focus-within){transform:none}
 }
+
+/* Sur petit écran, laisser les actions du bandeau visibles avant le défilement. */
+@supports (animation-timeline:scroll()) {
+  @media(max-width:760px) {
+    @keyframes mpr-cta-mobile {
+      from {visibility:hidden}
+      to {visibility:visible}
+    }
+    body:has(#page-content .page-hero) .sticky-cta {
+      animation:mpr-cta-mobile 1s steps(1,end) both;
+      animation-timeline:scroll(root);
+      animation-range:0px 65svh;
+    }
+  }
+}
 .project-proof{padding:clamp(34px,5vw,70px) 0;border-bottom:1px solid var(--rule)}
 .project-proof .h2{max-width:28ch}
 .shots,.visit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:24px 0}

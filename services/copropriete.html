@@ -350,6 +350,21 @@ a.btn[href*="wa.me"]::before{
 }
 @media(prefers-reduced-motion:reduce){
   main .travail:is(:hover,:focus-within){transform:none}
+}
+
+/* Sur petit écran, laisser les actions du bandeau visibles avant le défilement. */
+@supports (animation-timeline:scroll()) {
+  @media(max-width:760px) {
+    @keyframes mpr-cta-mobile {
+      from {visibility:hidden}
+      to {visibility:visible}
+    }
+    body:has(#page-content .page-hero) .sticky-cta {
+      animation:mpr-cta-mobile 1s steps(1,end) both;
+      animation-timeline:scroll(root);
+      animation-range:0px 65svh;
+    }
+  }
 }/* Refonte 2026 : habillage des pages historiques services/* (contenu et adresses conservés). */
 body.refonte-legacy{--yellow:#b68235;--yellow-dark:#7d5411;--black:#201f1d}
 body.refonte-legacy main{display:block}
