@@ -15,10 +15,22 @@ test('réponses rapides : pièces multiples, nature, démarrage, « Je ne sais p
  assert.match(html,/data-group="pieces" data-multi="true"/);assert.match(html,/data-group="nature" data-multi="false"/);
  assert.deepEqual(F.toggle(['Cuisine'],'WC',true),['Cuisine','WC']);assert.deepEqual(F.toggle(['Cuisine','WC'],'Je ne sais pas',true),['Je ne sais pas']);assert.deepEqual(F.toggle(['Je ne sais pas'],'Séjour',true),['Séjour']);assert.deepEqual(F.toggle(['Cuisine'],'Cuisine',true),[]);});
 
-test('campagne Paris : ?zone=paris ou utm_campaign contenant paris ; Île-de-France sinon',()=>{assert.equal(F.zone('?zone=paris'),'paris');assert.equal(F.zone('?utm_campaign=Renovation-PARIS-nov'),'paris');assert.equal(F.zone('?utm_campaign=idf'),'idf');assert.equal(F.zone(''),'idf');
- const js=read('js/estimation-projet.js');assert.match(js,/Votre rénovation à Paris/);assert.match(read('estimation-projet.html'),/Paris intra-muros \(75001 à 75020\)/);});
-
-test('parcours Paris : 75001 à 75020 et 75116 seulement',()=>{for(let n=1;n<=20;n++)assert.equal(F.postalError('750'+String(n).padStart(2,'0'),'paris'),'');assert.equal(F.postalError('75116','paris'),'');for(const cp of ['75000','75021','75117','92100','93200','7501'])assert.notEqual(F.postalError(cp,'paris'),'',cp);assert.equal(F.postalError('92100','idf'),'');assert.notEqual(F.postalError('60000','idf'),'');});
+test('Toutes les campagnes conservent les huit départements et leur attribution',()=>{
+ for(const query of ['','?zone=paris','?utm_campaign=PARIS-17','?zone=paris&utm_campaign=paris']){
+  assert.equal(F.zone(query),'idf');
+  for(const cp of ['75001','75020','75116','77000','78000','91000','92100','93330','94000','95000'])assert.equal(F.postalError(cp,F.zone(query)),'');
+  for(const cp of ['75000','75021','75117','7501','60000'])assert.ok(F.postalError(cp,F.zone(query)));
+ }
+ assert.equal(F.attribution('?utm_campaign=PARIS-17').utm_campaign,'PARIS-17');
+ for(const file of ['estimation-projet.html','js/estimation-projet.js'])assert.doesNotMatch(read(file),/Paris intra-muros|zone-note/);
+});
+test('Agrandissement calculé sur la surface créée',()=>{
+ assert.equal(F.CHOICES.travaux[1],F.EXTENSION);
+ for(const [kind,total] of [['any','54000 à 105000'],['wood','54000 à 84000'],['masonry','60000 à 90000'],['up','66000 à 105000']]){
+  assert.ok(F.extensionBudget(kind,30).replace(/[\u202f\u00a0]/g,'').includes(total));
+  assert.ok(!F.extensionBudget(kind,0).includes('pour'));
+ }
+});
 
 test('cohérence ville / code postal côté navigateur',()=>{for(const[cp,c]of [['75017','Boulogne'],['92100','Paris'],['75017','Paris 8e'],['75116','Paris 15e']])assert.notEqual(F.cityError(cp,c),'',cp+c);for(const[cp,c]of [['75017','Paris'],['75017','Paris 17e'],['75116','Paris 16e'],['75001','Paris 1er'],['92100','Boulogne-Billancourt']])assert.equal(F.cityError(cp,c),'',cp+c);assert.equal(F.cityFor('75017'),'Paris');assert.equal(F.cityFor('92100'),'');});
 

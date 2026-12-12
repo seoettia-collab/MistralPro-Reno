@@ -16,9 +16,24 @@ window.dataLayer=window.dataLayer||[];if(typeof window.gtag!=='function')window.
 function track(name,params){try{window.gtag('event',testMode&&name==='generate_lead'?'generate_lead_test':name,Object.assign({parcours:zone,test_request:testMode?1:0},params||{}));}catch(e){}}
 function node(tag,text,cls){var el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 function contact(){var c={};['first_name','last_name','phone','email','address','postal_code','city'].forEach(function(k){c[k]=String(form.elements[k].value||'');});return c;}
-function full(){return Object.assign({},state,{details:$('project-details').value,postal_code:form.elements.project_postal_code.value,contact:contact()});}
-/* Présentation campagne Paris */
-if(zone==='paris'){$('page-content').setAttribute('data-zone','paris');$('intro-eyebrow').textContent='Paris intra-muros';$('intro-title').textContent='Votre rénovation à Paris';$('intro-lead').textContent='Une première fourchette de budget et un rappel rapide pour votre chantier à Paris.';$('zone-note').hidden=false;$('intro-trust').textContent='Paris 1er au 20e · 7j/7 de 8h à 20h';form.elements.project_postal_code.placeholder='Ex. 75017';}
+function full(){
+ var s=Object.assign({},state,{details:$('project-details').value,postal_code:form.elements.project_postal_code.value,contact:contact()});
+ var active=s.travaux.includes(F.EXTENSION),area=$('extension-area'),kind=$('extension-kind');
+ $('extension-options').hidden=!active;
+ $('group-surface').hidden=active&&!!area.value&&area.validity.valid;
+ $('group-surface').querySelector('legend').textContent=active?'Ou choisissez une surface à créer approximative':'Surface approximative';
+ if(active){
+  var exact=area.validity.valid?area.valueAsNumber:0;
+  var budget=F.extensionBudget(kind.value,exact);
+  if($('extension-budget').textContent!==budget)$('extension-budget').textContent=budget;
+  if(exact)s.surface=exact.toLocaleString('fr-FR')+' m² à créer';
+  else if(s.surface&&s.surface!==F.UNKNOWN)s.surface+=' à créer';
+  s.extension=kind.selectedOptions[0].textContent+' · '+budget;
+  s.travaux=s.travaux.map(function(t){return t===F.EXTENSION&&kind.value!=='any'?kind.selectedOptions[0].textContent:t;});
+  s.extensionRate=budget.split(' · ')[0];
+ }
+ return s;
+}
 if(testMode)$('test-note').hidden=false;
 /* Réponses rapides */
 document.querySelectorAll('[data-group]').forEach(function(group){var key=group.getAttribute('data-group'),multi=group.getAttribute('data-multi')==='true';
@@ -28,14 +43,14 @@ function showErrors(errors,stepNo){var ids={1:['travaux','project_postal_code','
 function showStep(n,focus){step=n;maxStep=Math.max(maxStep,n);[1,2,3,4].forEach(function(i){$('step-'+i).hidden=i!==n;});form.hidden=n===4;$('page-content').setAttribute('data-step',String(n));document.querySelectorAll('.estimate-steps li').forEach(function(li,i){if(i===Math.min(n,3)-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
  if(focus){var t={1:'panel-title',2:'step-2-title',3:'step-3-title',4:'done-title'}[n];$(t).focus();window.scrollTo({top:Math.max(0,$('page-content').getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'});}
  track('estimation_step_view',{step:n});refresh();}
-function next(n){var s=full(),errors=F.stepErrors(n-1,s,zone);showErrors(errors,n-1);if(Object.keys(errors).length){track('estimation_step_error',{step:n-1,fields:Object.keys(errors).join(',')});return;}
+function next(n){if(n===2&&state.travaux.includes(F.EXTENSION)&&!$("extension-area").reportValidity())return;var s=full(),errors=F.stepErrors(n-1,s,zone);showErrors(errors,n-1);if(Object.keys(errors).length){track('estimation_step_error',{step:n-1,fields:Object.keys(errors).join(',')});return;}
  if(n===3){if(!form.elements.postal_code.value)form.elements.postal_code.value=s.postal_code;if(!form.elements.city.value)form.elements.city.value=F.cityFor(s.postal_code);}
  track('estimation_step_complete',{step:n-1});showStep(n,true);}
 document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){if(!busy)next(Number(b.getAttribute('data-next')));});});
 document.querySelectorAll('[data-prev]').forEach(function(b){b.addEventListener('click',function(){if(!busy)showStep(Number(b.getAttribute('data-prev')),true);});});
 function filled(s){var c=s.contact;return ['first_name','last_name','phone','email','address','postal_code','city'].every(function(k){return c[k].trim().length>0;})&&!Object.keys(F.stepErrors(1,s,zone)).length&&!Object.keys(F.stepErrors(2,s,zone)).length;}
 function refresh(){var ok=filled(full()),lock=busy||!!pending&&pending.uncertain;$('callback-submit').disabled=!ok||busy;$('estimate-submit').disabled=!ok||busy;$('callback-submit').hidden=$('estimate-submit').hidden=lock;$('ready-hint').textContent=busy?'Enregistrement de votre demande…':ok?'Votre demande est prête à être envoyée.':'Complétez vos coordonnées pour envoyer votre demande.';$('uncertain-request').hidden=!(pending&&pending.uncertain);$('retry-request').disabled=busy;
- form.querySelectorAll('input,textarea,.mpr-chip,[data-prev],[data-next]').forEach(function(el){if(el.name!=='website')el.disabled=busy||!!(pending&&pending.uncertain);});}
+ form.querySelectorAll('input,select,textarea,.mpr-chip,[data-prev],[data-next]').forEach(function(el){if(el.name!=='website')el.disabled=busy||!!(pending&&pending.uncertain);});}
 form.addEventListener('input',function(e){var n=e.target.name;if(n&&$('error-'+n))$('error-'+n).textContent='';if(n==='project_postal_code')$('error-project_postal_code').textContent='';refresh();});
 form.addEventListener('change',refresh);
 form.addEventListener('focusout',function(e){if(step!==3||!e.target.name||!e.target.value)return;var errors=F.stepErrors(3,full(),zone),k=e.target.name;if($('error-'+k))$('error-'+k).textContent=errors[k]||'';if(k==='postal_code'&&!errors.postal_code&&!form.elements.city.value)form.elements.city.value=F.cityFor(e.target.value);});
@@ -58,7 +73,7 @@ async function submit(mode){
  busy=true;refresh();track('estimation_submit',{lead_type:pending.mode});
  try{
   var fp=F.fingerprint(pending.contact),saved=stored(),session=saved&&saved.fp===fp&&saved.session_id?saved:null;
-  if(!session){var created=await call('/sessions',{contact:pending.contact,website:pending.website,attribution:attribution,zone:zone==='paris'?'paris':undefined,test:testMode||undefined});
+  if(!session){var created=await call('/sessions',{contact:pending.contact,website:pending.website,attribution:attribution,test:testMode||undefined});
    if(!/^[0-9a-f-]{36}$/.test(created.session_id||'')||!/^[0-9a-f]{64}$/.test(created.token||''))throw uncertain();session={fp:fp,session_id:created.session_id,token:created.token};store(session);}
   var files=await prepareFiles();
   var lead=await call('/sessions/'+session.session_id+'/lead',{answers:pending.answers,files:files,callback:pending.mode==='callback'},session.token);
@@ -69,7 +84,7 @@ async function submit(mode){
   if(mode0==='estimate')await runEstimate(session,files);
  }catch(e){
   if(e.code==='uncertain'){if(pending)pending.uncertain=true;err.textContent='';track('estimation_error',{code:'uncertain'});}
-  else{if(pending)pending=null;var map={paris_only:'postal_code',city_mismatch:'city',invalid_postal_code:'postal_code',invalid_contact:'phone'}[e.code];if(map&&$('error-'+map))$('error-'+map).textContent=e.message;else err.textContent=e.message;if(e.code==='session_expired')store(null);track('estimation_error',{code:e.code||'unknown'});}
+  else{if(pending)pending=null;var map={city_mismatch:'city',invalid_postal_code:'postal_code',invalid_contact:'phone'}[e.code];if(map&&$('error-'+map))$('error-'+map).textContent=e.message;else err.textContent=e.message;if(e.code==='session_expired')store(null);track('estimation_error',{code:e.code||'unknown'});}
  }finally{busy=false;refresh();}
 }
 form.addEventListener('submit',function(e){e.preventDefault();submit('callback');});
@@ -77,6 +92,7 @@ $('estimate-submit').addEventListener('click',function(){submit('estimate');});
 $('retry-request').addEventListener('click',function(){if(pending)submit(pending.mode);});
 function showDone(session,s,mode,receipt){var ref=session.session_id.slice(0,8).toUpperCase();$('lead-receipt').textContent='Demande enregistrée — référence '+ref+(receipt.files_stored?' · '+receipt.files_stored+' pièce(s) jointe(s) reçue(s)':'')+'.';$('done-phone').textContent=s.contact.phone.trim();
  var dl=$('done-summary');dl.replaceChildren();[['Travaux',s.travaux.join(', ')],['Pièces',s.pieces.join(', ')],['Nature',s.nature],['Surface',s.surface],['Démarrage',s.demarrage],['Chantier',s.contact.address.trim()+', '+s.contact.postal_code.trim()+' '+s.contact.city.trim()]].forEach(function(p){dl.append(node('dt',p[0]),node('dd',p[1]));});
+ if(s.extension)dl.append(node('dt','Agrandissement indicatif'),node('dd',s.extension));
  $('estimate-zone').hidden=false;$('ask-estimate').hidden=mode==='estimate';showStep(4,true);}
 $('ask-estimate').addEventListener('click',function(){var saved=stored();if(busy||!saved||!saved.receipt)return;$('ask-estimate').hidden=true;busy=true;prepareFiles().then(function(files){busy=false;return runEstimate(saved,files);}).catch(function(){busy=false;$('result-error').textContent='Estimation indisponible pour le moment. Votre demande est bien enregistrée : nous vous rappelons.';});});
 async function runEstimate(session,files){var progress=$('estimate-progress'),error=$('result-error');error.textContent='';progress.hidden=false;busy=true;
@@ -98,7 +114,8 @@ $('download-pdf').addEventListener('click',async function(){var saved=stored();i
 /* Abandon : dernière étape vue, envoyé une fois à la sortie si aucune demande confirmée. */
 var abandonSent=false;window.addEventListener('pagehide',function(){if(done||abandonSent||maxStep<1)return;abandonSent=true;track('estimation_abandon',{step:step,max_step:maxStep,transport_type:'beacon'});});
 /* Choix de la page d'accueil (?projet=) */
-var landing={'peinture':'Peinture','platrerie':'Plaquiste','plomberie':'Plomberie','electricite':'Électricité','salle-de-bain':'Salle de bain','cuisine':'Cuisine','appartement':'Rénovation complète','maison':'Rénovation complète'}[F.params(search).projet];
+var landing={'extension':F.EXTENSION,'surelevation':F.EXTENSION,'peinture':'Peinture','platrerie':'Plaquiste','plomberie':'Plomberie','electricite':'Électricité','salle-de-bain':'Salle de bain','cuisine':'Cuisine','appartement':'Rénovation complète','maison':'Rénovation complète'}[F.params(search).projet];
+if(F.params(search).projet==='surelevation')$('extension-kind').value='up';
 if(typeof landing==='string'){state.travaux=[landing];paint(document.getElementById('group-travaux'),'travaux');}
 showStep(1,false);
 }());
