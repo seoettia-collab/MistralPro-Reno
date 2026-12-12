@@ -98,7 +98,7 @@ $('download-pdf').addEventListener('click',async function(){var saved=stored();i
 /* Abandon : dernière étape vue, envoyé une fois à la sortie si aucune demande confirmée. */
 var abandonSent=false;window.addEventListener('pagehide',function(){if(done||abandonSent||maxStep<1)return;abandonSent=true;track('estimation_abandon',{step:step,max_step:maxStep,transport_type:'beacon'});});
 /* Choix de la page d'accueil (?projet=) */
-var landing={'salle-de-bain':'Salle de bain','cuisine':'Cuisine','appartement':'Rénovation complète','maison':'Rénovation complète'}[F.params(search).projet];
-if(landing){state.travaux=[landing];paint(document.getElementById('group-travaux'),'travaux');}
+var landing={'peinture':'Peinture','platrerie':'Plaquiste','plomberie':'Plomberie','electricite':'Électricité','salle-de-bain':'Salle de bain','cuisine':'Cuisine','appartement':'Rénovation complète','maison':'Rénovation complète'}[F.params(search).projet];
+if(typeof landing==='string'){state.travaux=[landing];paint(document.getElementById('group-travaux'),'travaux');}
 showStep(1,false);
 }());
