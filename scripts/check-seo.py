@@ -117,6 +117,9 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'zones-intervention.html': '2026-12-12',
+    'renovation-hauts-de-seine.html': '2026-12-12',
+    'renovation-seine-saint-denis.html': '2026-12-12',
     'renovation-neuilly-sur-marne.html': '2026-12-12',
     'renovation-boulogne-billancourt.html': '2026-12-12',
     'renovation-neuilly-sur-seine.html': '2026-12-12',
