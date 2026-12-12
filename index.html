@@ -228,7 +228,90 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em
 .mpr-shop-links h2{font-size:clamp(28px,3vw,38px);line-height:1.15}
 .mpr-shop-links p{margin:10px 0 0;max-width:56ch;color:var(--ink-2)}
 .mpr-shop-links__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-@media(max-width:600px){.site-nav .nav-boutique{display:none}}</style>
+@media(max-width:600px){.site-nav .nav-boutique{display:none}}
+/* Pierre, laiton et bleu nuit */
+:root{--bg:#fff;--stone:#F7F5F0;--night:#14213D;--ink:#14213D;--brass:#C59B27;--gold-night:#f3ce77;--royal:#173E94}
+.wrap>section:not(.cta-card){
+  --band:#fff;
+  background:var(--band);
+  border-image:linear-gradient(var(--band),var(--band)) fill 0 / 0 / 0 100vw;
+}
+.wrap>section:nth-of-type(even){--band:var(--stone)}
+body.refonte-legacy main>section:nth-of-type(odd):not(.hero){background:var(--stone)}
+body.refonte-legacy main>section:nth-of-type(even):not(.hero){background:#fff}
+main :is(h1,h2,h3),body.refonte-legacy main section :is(h1,h2,h3){font-weight:600}
+h2::before{content:"";display:block;width:48px;height:3px;background:var(--brass);margin-bottom:14px}
+section.cta-card,#visite.project-proof{--band:var(--night);background:var(--night);color:white}
+section.cta-card{border:0;border-radius:10px;padding:clamp(22px,4vw,48px)}
+.cta-card .muted,#visite .visit-grid label{color:#fff}
+#visite :is(.kicker,.link-gold),.cta-card a:not(.btn-primary):hover{color:var(--gold-night)}
+.cta-card .btn:not(.btn-primary){border-color:#abb9d1}
+#visite :focus-visible,.night :focus-visible,.cta-card :focus-visible{outline:3px solid #ffdb86;outline-offset:3px}
+#visite .visit-grid :is(input,select){border-radius:6px;font-size:16px}
+
+/* Cartes */
+main :is(.local-detail,.liens-projets>a,.districts>article,.metiers li,.travail,.trade-grid>a,.carte-metier,.engagements>div){
+  background:#fff;color:var(--ink);border:1px solid #E5E0D8;border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);overflow-wrap:anywhere;
+  transition:transform .2s,border-color .2s;
+}
+main :is(.local-detail,.districts>article,.engagements>div){padding:clamp(18px,2.2vw,32px)}
+main .carte-metier{padding:16px}
+main .trade-grid>a{overflow:hidden}
+main .liens-projets{align-content:start;gap:14px}
+main .liens-projets>a{font-weight:600;text-decoration:none}
+main .metiers,main .engagements{gap:16px;border:0}
+main .metiers a{padding:14px 18px;font-size:20px;line-height:1.35;height:100%}
+main .liens-projets>a:hover{background:#fff;color:var(--gold-deep)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  main :is(.local-detail,.liens-projets>a,.districts>article,.metiers li,.travail,.trade-grid>a,.carte-metier,.engagements>div):hover{transform:translateY(-3px);border-color:var(--brass)}
+}
+
+/* Preuves et photos. Les deux photos d'une galerie ne forment pas toujours une paire. */
+.metier-hero .actions:has(a[href*="wa.me"])+p,[aria-labelledby="engagements-title"] .engagements>div:last-child>p{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--brass);
+  color:var(--night);background:#fff8e6;border-radius:10px;font-weight:600;
+}
+.metier-hero .actions:has(a[href*="wa.me"])+p::before,[aria-labelledby="engagements-title"] .engagements>div:last-child>p::before{
+  content:"";flex:none;width:23px;height:25px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%2314213D' d='M12 1L2 5v7q0 8 10 13 10-5 10-13V5Z'/%3E%3Cpath fill='none' stroke='%23f3ce77' stroke-width='2' d='M7 12l4 4 6-7'/%3E%3C/svg%3E");
+}
+.project-proof>.shots+p+p>strong:only-child,.projet>div>p>strong:only-child{
+  display:block;width:fit-content;margin:18px 0 10px;padding:15px 20px;
+  border:1px solid #E5E0D8;border-left:4px solid var(--brass);border-radius:8px;
+  background:#fff;color:var(--night);font:600 clamp(21px,2vw,28px)/1.28 var(--serif);
+  box-shadow:0 10px 30px rgba(0,0,0,.05);font-variant-numeric:lining-nums;
+}
+figure:has(>img[src*="/chantiers/"],>a>img[src*="/chantiers/"]){position:relative;filter:none}
+figure:has(img:is([src*="appartement-"],[src*="salle-yoga-espace"],[src*="salle-yoga-parquet"],[src*="extension-interieur"],[src*="salle-de-bain-apres"])[src*="/chantiers/"]){--stage:"APRÈS RÉNOVATION";--tag:#00664c}
+figure:has(img:is([src*="extension-murs"],[src*="extension-fondations"],[src*="extension-charpente"],[src*="extension-terrassement"],[src*="salle-yoga-demolition"],[src*="salle-yoga-cloisons"],[src*="salle-de-bain-avant"])){--stage:"EN CHANTIER"}
+figure:has(img[alt*="avant travaux" i]){--stage:"AVANT TRAVAUX"}
+figure:has(>img[src*="/chantiers/"],>a>img[src*="/chantiers/"])::before{
+  content:var(--stage,none);position:absolute;z-index:1;top:10px;left:10px;pointer-events:none;
+  background:var(--tag,#30343b);color:white;border-radius:4px;padding:7px 9px;
+  font:700 clamp(10px,1vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.045em;
+}
+main .shots img{height:auto}
+main .shots figure>a{display:block}
+@media(max-width:440px){main .project-proof .shots{grid-template-columns:minmax(0,1fr);gap:18px}main .project-proof .shots img{aspect-ratio:4/3}}
+
+/* Actions */
+body .btn.btn-primary,body .project-proof .btn.book,body.refonte-legacy main section .btn.btn-primary,#visite button.btn{
+  background:var(--royal);border-color:transparent;color:#fff;border-radius:7px;
+  box-shadow:0 6px 16px #0f244735;font-weight:700;max-width:100%;white-space:normal;text-align:center;line-height:1.3;
+}
+body .btn.btn-primary:hover,body .project-proof .btn.book:hover,body.refonte-legacy main section .btn.btn-primary:hover{background:#102f73;color:white}
+body :is(.night,.cta-card) .btn.btn-primary,body.refonte-legacy main section.hero .btn.btn-primary,#visite button.btn{background:#efc461;color:var(--night)}
+body :is(.night,.cta-card) .btn.btn-primary:hover,body.refonte-legacy main section.hero .btn.btn-primary:hover,#visite button.btn:hover{background:#ffda84;color:var(--night)}
+body a.btn[href*="wa.me"]{background:#25D366;color:#072e1b;gap:8px;font-weight:700;border-radius:7px}
+body a.btn[href*="wa.me"]:hover{background:#52e889;color:#072e1b}
+a.btn[href*="wa.me"]::before{
+  content:"";width:21px;height:21px;flex:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.3 17.1A10 10 0 1 1 7 20.7L2 22Z' fill='none' stroke='%23072e1b' stroke-width='1.8'/%3E%3Cpath fill='%23072e1b' d='M8 6.7h1q.4 0 .6.5l1 2.4q.1.4-.2.8l-.9 1q1.2 2.3 3.9 3.4l1.2-1.6q.2-.3.7-.1l2.5 1.2q.4.2.2 1.1-.5 2.5-3.5 2-4.9-1.3-7.5-6-1.4-2.8 1-4.7Z'/%3E%3C/svg%3E");
+}
+@media(prefers-reduced-motion:reduce){
+  main .travail:is(:hover,:focus-within){transform:none}
+}</style>
 <style>.quick-trades{padding-block:32px}.quick-trades h2{margin-bottom:20px}.trade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.trade-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px}.trade-grid b{display:block;font:normal 27px/1.1 var(--serif);margin:12px 0 5px}.trade-grid span{font-size:14px;color:var(--gold-deep)}.trade-grid a:hover span{text-decoration:underline}@media(max-width:760px){.trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.trade-grid b{font-size:23px}.trade-grid span{font-size:13px}.site-header .social-links{display:none!important}}</style></head>
 <body>
 <div class="night">
