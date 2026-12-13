@@ -87,4 +87,5 @@ if __name__ == '__main__':
     spec = util.spec_from_file_location('seo_check', ROOT / 'scripts/check-seo.py')
     module = util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    run(module.public_paths())
+    redirects = module.redirect_map()
+    run([path for path in module.public_paths() if '/' + path not in redirects])
