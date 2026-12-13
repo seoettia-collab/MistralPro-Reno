@@ -2,6 +2,10 @@
 # CANONICAL URLS - HTTPS, www and directory index
 # =========================================
 RewriteEngine On
+# Legacy Linkeo domain only. Activate after OVH multisite and TLS are ready.
+RewriteCond %{HTTP_HOST} ^(www\.)?mistral-proreno\.com(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://www.mistralpro-reno.fr/ [R=301,L,NE]
+
 # Refuse any residual copy of the retired editorial template.
 RewriteRule ^blog/TEMPLATE\.html$ - [R=404,L,NC]
 # Only redirect explicit index.html requests, never Apache's internal index lookup.
