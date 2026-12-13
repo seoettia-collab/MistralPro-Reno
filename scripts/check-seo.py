@@ -137,7 +137,7 @@ LAST_MODIFIED = {
     'renovation-paris-8.html': '2026-12-12',
     'renovation-paris-17.html': '2026-12-12',
     'index.html': '2026-12-12',
-    'services.html': '2026-12-12',
+    'services.html': '2026-12-13',
     'services/peinture.html': '2026-12-12',
     'services/platrerie.html': '2026-12-12',
     'services/plomberie.html': '2026-12-12',
