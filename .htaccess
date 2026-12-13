@@ -2,6 +2,17 @@
 # CANONICAL URLS - HTTPS, www and directory index
 # =========================================
 RewriteEngine On
+# Ancien domaine uniquement : migration permanente.
+# Activer après publication de /a-propos.html et vérification de l'hébergement.
+RewriteCond %{HTTP_HOST} ^(www\.)?mistral-pro-reno\.fr$ [NC]
+RewriteRule ^a-propos(?:\.html)?/?$ https://www.mistralpro-reno.fr/a-propos.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?mistral-pro-reno\.fr$ [NC]
+RewriteRule ^contact(?:\.html)?/?$ https://www.mistralpro-reno.fr/estimation-projet.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?mistral-pro-reno\.fr$ [NC]
+RewriteRule ^$ https://www.mistralpro-reno.fr/ [R=301,L]
+# URLs anciennes non identifiées : conserver le chemin pour retrouver une
+# destination pertinente ou une vraie 404, plutôt qu'une soft 404 vers l'accueil.
+
 # Refuse any residual copy of the retired editorial template.
 RewriteRule ^blog/TEMPLATE\.html$ - [R=404,L,NC]
 # Only redirect explicit index.html requests, never Apache's internal index lookup.
