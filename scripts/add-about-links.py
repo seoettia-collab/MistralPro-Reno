@@ -68,6 +68,9 @@ def update(html, path):
 def run(paths):
     changes = []
     for path in paths:
+        # Private/non-indexable quote documents must not acquire marketing navigation.
+        if path.startswith('devis-travaux/'):
+            continue
         file = ROOT / path
         old = file.read_text(encoding='utf-8')
         try:
