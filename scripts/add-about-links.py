@@ -49,8 +49,13 @@ def update(html, path):
                 anchor = '<h2>Plan du site</h2><ul>'
                 f = insert_once(f, anchor, anchor + ITEM)
             elif '<h2>Explorer</h2>' in f:
-                anchor = '<a href="/blog.html">Conseils rénovation</a>'
-                f = insert_once(f, anchor, anchor + LINK)
+                # The blog index can mark its own link current or omit it.
+                anchor = re.search(r'<a\b[^>]*href="/blog\.html"[^>]*>[^<]*</a>', f)
+                if anchor:
+                    f = f[:anchor.end()] + LINK + f[anchor.end():]
+                else:
+                    anchor = re.search(r'<h2>Explorer</h2>', f)
+                    f = f[:anchor.end()] + LINK + f[anchor.end():]
             elif 'class="estimate-footer"' in f:
                 f = insert_once(f, '</footer>', LINK + '</footer>')
             else:
@@ -65,7 +70,10 @@ def run(paths):
     for path in paths:
         file = ROOT / path
         old = file.read_text(encoding='utf-8')
-        new = update(old, path)
+        try:
+            new = update(old, path)
+        except ValueError as exc:
+            raise ValueError(f'{path}: {exc}') from exc
         if update(new, path) != new:
             raise ValueError(f'{path}: generation not idempotent')
         if new != old:
