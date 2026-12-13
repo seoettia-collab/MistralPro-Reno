@@ -117,6 +117,7 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'a-propos.html': '2026-12-13',
     'renovation-yvelines.html': '2026-12-12',
     'renovation-essonne.html': '2026-12-12',
     'renovation-val-d-oise.html': '2026-12-12',
@@ -161,6 +162,9 @@ def sitemap_text(pages):
 
 def check(write=False, inventory=None):
     redirects = redirect_map()
+    if write:
+        import runpy
+        runpy.run_path(str(ROOT / 'scripts/add-about-links.py'))['run']([path for path in public_paths() if '/' + path not in redirects])
     pages = {path: Page(path) for path in public_paths()}
     active = [p for p in pages.values() if indexable(p, redirects)]
     errors = []
