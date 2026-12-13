@@ -49,13 +49,8 @@ def update(html, path):
                 anchor = '<h2>Plan du site</h2><ul>'
                 f = insert_once(f, anchor, anchor + ITEM)
             elif '<h2>Explorer</h2>' in f:
-                # The blog index can mark its own link current or omit it.
-                anchor = re.search(r'<a\b[^>]*href="/blog\.html"[^>]*>[^<]*</a>', f)
-                if anchor:
-                    f = f[:anchor.end()] + LINK + f[anchor.end():]
-                else:
-                    anchor = re.search(r'<h2>Explorer</h2>', f)
-                    f = f[:anchor.end()] + LINK + f[anchor.end():]
+                anchor = '<h2>Explorer</h2><ul>'
+                f = insert_once(f, anchor, anchor + ITEM)
             elif 'class="estimate-footer"' in f:
                 f = insert_once(f, '</footer>', LINK + '</footer>')
             else:
