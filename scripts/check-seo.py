@@ -117,12 +117,13 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'services/carrelage.html': '2026-12-13',
     'a-propos.html': '2026-12-13',
     'renovation-yvelines.html': '2026-12-12',
     'renovation-essonne.html': '2026-12-12',
     'renovation-val-d-oise.html': '2026-12-12',
     'services/extension.html': '2026-12-12',
-    'services/isolation.html': '2026-12-12',
+    'services/isolation.html': '2026-12-13',
     'services/menuiserie.html': '2026-12-12',
     'services/toiture.html': '2026-12-12',
     'renovation-val-de-marne.html': '2026-12-12',
