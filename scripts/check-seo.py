@@ -117,6 +117,10 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'degat-des-eaux-paris-14.html': '2026-12-13',
+    'degat-des-eaux-paris-17.html': '2026-12-13',
+    'degat-des-eaux-paris-8.html': '2026-12-13',
+    'degat-des-eaux.html': '2026-12-13',
     'services/salle-de-bain.html': '2026-12-13',
     'services/copropriete.html': '2026-12-13',
     'services/maconnerie.html': '2026-12-13',
