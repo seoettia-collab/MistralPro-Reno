@@ -161,6 +161,9 @@ def sitemap_text(pages):
 
 
 def check(write=False, inventory=None):
+    if write:
+        import runpy
+        runpy.run_path(str(ROOT / 'scripts/add-about-links.py'))['run'](public_paths())
     redirects = redirect_map()
     pages = {path: Page(path) for path in public_paths()}
     active = [p for p in pages.values() if indexable(p, redirects)]
