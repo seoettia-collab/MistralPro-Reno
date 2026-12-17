@@ -117,6 +117,9 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'depannage-plomberie-paris-17.html': '2026-12-17',
+    'services/entretien-immeuble-syndic-paris.html': '2026-12-17',
+    'services/permis-de-construire-declaration-prealable-de-travaux.html': '2026-12-17',
     'services/cuisine.html': '2026-12-13',
     'degat-des-eaux-paris-14.html': '2026-12-13',
     'degat-des-eaux-paris-17.html': '2026-12-13',
@@ -145,8 +148,8 @@ LAST_MODIFIED = {
     'renovation-levallois-perret.html': '2026-12-12',
     'renovation-paris-8.html': '2026-12-12',
     'renovation-paris-17.html': '2026-12-13',
-    'index.html': '2026-12-13',
-    'services.html': '2026-12-13',
+    'index.html': '2026-12-17',
+    'services.html': '2026-12-17',
     'services/peinture.html': '2026-12-13',
     'services/platrerie.html': '2026-12-13',
     'services/plomberie.html': '2026-12-12',
