@@ -276,7 +276,34 @@ a.btn[href*="wa.me"]::before{
 .service-copy p:first-child{margin-top:0}
 .service-copy a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.service-hero{padding-block:20px 30px}.service-hero.metier-hero>div{display:block}.service-hero.metier-hero .plate{grid-row:auto}.service-hero h1{font-size:clamp(30px,8vw,40px);margin:0}.service-hero .lead{margin:12px 0 0;font-size:16px;line-height:1.55}.service-hero .actions{margin-top:16px;gap:8px}.service-hero .btn{font-size:15px;padding:10px 12px}.service-hours{margin-top:10px}.service-content .section{padding:42px 0;gap:20px}.service-content .section .kicker{margin-bottom:8px}}
-</style></head>
+</style><style>
+.service-hero.wrap{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding-block:32px 52px}
+.service-hero.wrap>div{display:block;min-width:0}
+.service-hero.wrap h1{font-size:clamp(38px,4vw,56px);text-wrap:balance;margin:12px 0}
+.service-hero.wrap h1:after{content:"";display:block;width:52px;height:3px;background:#efc461;margin-top:18px}
+.service-hero.wrap .lead{margin:14px 0;line-height:1.5;color:white;opacity:1}
+.service-hero .service-hours{color:white;line-height:1.65}
+.service-hours span{display:block}
+.service-hours span:before{content:"✓";color:#efc461;margin-right:8px}
+#page-content .service-hero.wrap .actions .btn{min-height:48px;font-weight:600;background:transparent;color:white;border:1px solid white}
+#page-content .service-hero.wrap .actions .btn-ghost{background:#efc461;color:#14213d;border-color:#efc461}
+#page-content .service-hero.wrap .actions .btn:is(:focus-visible,:hover){background:white;color:#14213d;outline:2px solid #efc461;outline-offset:3px}
+.service-photo{position:relative;align-self:stretch;min-height:420px;margin:0}
+.service-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){
+.service-hero.wrap{grid-template-columns:100%;gap:20px;padding-block:16px 0}
+.service-hero.wrap h1{font-size:clamp(31px,8vw,42px);margin:8px 0}
+.service-hero.wrap h1:after{margin-top:12px}
+.service-hero.wrap .lead{font-size:16px;margin:12px 0}
+.service-photo{min-height:0;aspect-ratio:1.85}
+.wrap.mpr-breadcrumb{padding-top:6px}
+}
+@media(max-width:520px){
+#page-content .service-hero.wrap .actions{display:grid;gap:8px;margin-top:14px}
+#page-content .service-hero.wrap .actions .btn-ghost{grid-row:1}
+}
+</style>
+</head>
 <body>
 <div class="night">
     <div class="wrap">
@@ -304,10 +331,10 @@ a.btn[href*="wa.me"]::before{
         <p class="kicker">Plomberie · Paris 17e</p>
         <h1 id="page-title">Dépannage plomberie Paris 17</h1>
         <p class="lead">Fuite d’eau, évacuation bouchée ou chauffe-eau en panne ? Nos équipes prennent en charge le dépannage de plomberie à Paris 17e et dans les arrondissements voisins.</p>
-        <p class="service-hours">Tous les jours, 8h–20h</p>
+        <p class="service-hours"><span>Un seul interlocuteur de A à Z</span>Tous les jours, 8h–20h</p>
         <div class="actions"><a href="/estimation-projet.html?projet=plomberie" class="btn btn-primary">Devis gratuit</a><a href="tel:0609109069" class="btn btn-ghost" data-location="depannage_plomberie_paris17">06 09 10 90 69</a></div>
       </div>
-      <figure class="plate"><img src="/images/opt/plomberie-1200.webp" srcset="/images/opt/plomberie-640.webp 640w, /images/opt/plomberie-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 50vw" alt="Illustration de travaux de plomberie" width="1200" height="800" fetchpriority="high"></figure>
+      <figure class="service-photo"><picture><source media="(max-width: 600px)" srcset="/images/design/plomberie-640.webp"><img src="/images/design/plomberie-640.webp" srcset="/images/design/plomberie-640.webp 640w, /images/design/plomberie-1200.webp 1200w" sizes="(max-width:899px) 94vw, (max-width:1280px) 45vw, 580px" width="1200" height="1200" fetchpriority="high" alt="Illustration d’une intervention sous un lavabo"></picture></figure>
     </section>
   </div>
   <div class="wrap service-content">
