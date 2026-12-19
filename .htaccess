@@ -11,8 +11,10 @@ RewriteRule ^ https://www.mistralpro-reno.fr/ [R=301,L,NE]
 # Garder les directives Redirect plus bas comme repli pour mod_alias.
 RewriteCond %{THE_REQUEST} \s/+(?:devis|contact|landing)(?:[?\s])
 RewriteRule ^ https://www.mistralpro-reno.fr/estimation-projet.html [R=301,L]
-RewriteRule ^metiers/couverture\.html$ https://www.mistralpro-reno.fr/services/toiture.html [R=301,L]
-RewriteRule ^metiers/(maconnerie|isolation|plomberie|electricite|platrerie|peinture|carrelage|menuiserie)\.html$ https://www.mistralpro-reno.fr/services/$1.html [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+metiers/couverture\.html(?:[?\s])
+RewriteRule ^ https://www.mistralpro-reno.fr/services/toiture.html [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+metiers/(maconnerie|isolation|plomberie|electricite|platrerie|peinture|carrelage|menuiserie)\.html(?:[?\s])
+RewriteRule ^ https://www.mistralpro-reno.fr/services/%1.html [R=301,L]
 
 # Refuse any residual copy of the retired editorial template.
 RewriteRule ^blog/TEMPLATE\.html$ - [R=404,L,NC]
