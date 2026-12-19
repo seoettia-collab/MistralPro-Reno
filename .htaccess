@@ -6,6 +6,14 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(www\.)?mistral-proreno\.com(?::[0-9]+)?$ [NC]
 RewriteRule ^ https://www.mistralpro-reno.fr/ [R=301,L,NE]
 
+# OVH : traiter les anciens chemins avant les erreurs 404 et la négociation
+# de contenu (MultiViews peut déjà avoir résolu /devis en devis.html).
+# Garder les directives Redirect plus bas comme repli pour mod_alias.
+RewriteCond %{THE_REQUEST} \s/+(?:devis|contact|landing)(?:[?\s])
+RewriteRule ^ https://www.mistralpro-reno.fr/estimation-projet.html [R=301,L]
+RewriteRule ^metiers/couverture\.html$ https://www.mistralpro-reno.fr/services/toiture.html [R=301,L]
+RewriteRule ^metiers/(maconnerie|isolation|plomberie|electricite|platrerie|peinture|carrelage|menuiserie)\.html$ https://www.mistralpro-reno.fr/services/$1.html [R=301,L]
+
 # Refuse any residual copy of the retired editorial template.
 RewriteRule ^blog/TEMPLATE\.html$ - [R=404,L,NC]
 # Only redirect explicit index.html requests, never Apache's internal index lookup.
