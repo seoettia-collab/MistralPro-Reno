@@ -465,6 +465,7 @@ body.refonte-legacy main .bath-hero p{margin:0;font-size:16px;line-height:1.45}
 body.refonte-legacy main .bath-hero .cta-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:0}
 body.refonte-legacy main .bath-hero .cta-buttons a{font-size:14px;padding:10px 8px;flex:1}
 .bath-hero .mpr-breadcrumb{margin-bottom:13px;font-size:12px}
+.sticky-cta.bath-cta-visible:not(:focus-within){display:none}
 }</style>
 </head>
 <body class="refonte-legacy">
@@ -508,6 +509,7 @@ body.refonte-legacy main .bath-hero .cta-buttons a{font-size:14px;padding:10px 8
             <figcaption>Chantier réalisé par Mistral Pro Reno</figcaption>
           </figure>
         </div>
+        <p class="bath-price-link" style="margin:16px 0 0;line-height:1.6"><a href="/blog/prix-renovation-salle-de-bain-paris-2026.html" style="color:#f3ce77 !important;font-weight:600 !important;border-bottom:1px solid #f3ce77">Voir les prix selon les travaux et les finitions</a><br>Dépose, réseaux, étanchéité, carrelage et équipements : précisez ce que vous souhaitez rénover pour obtenir un devis comparable après visite.</p>
       </div>
     </section>
 
@@ -690,5 +692,15 @@ body.refonte-legacy main .bath-hero .cta-buttons a{font-size:14px;padding:10px 8
 
   <script src="../js/main.js" defer></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-S4F06V2C5C');(function(){var l=0;function g(){if(l)return;l=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-S4F06V2C5C';document.head.appendChild(s)}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,4000)})})();</script>
+  <script>
+    (() => {
+      const row = document.querySelector('.bath-hero .cta-buttons');
+      const bar = document.querySelector('.sticky-cta');
+      if (!row || !bar || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([entry]) => {
+        bar.classList.toggle('bath-cta-visible', entry.intersectionRatio >= 0.5);
+      }, { threshold: 0.5 }).observe(row);
+    })();
+  </script>
 </body>
 </html>
