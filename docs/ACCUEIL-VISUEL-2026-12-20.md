@@ -50,13 +50,36 @@ Mise en production uniquement après validation du Gérant (fusion dans `main`).
 
 - `python3 scripts/check-seo.py` : PASS (75 pages, 66 URL indexables).
 - `python3 scripts/check-seo.py --write` ne modifie pas la nouvelle accueil.
-- `node --test tests/*.test.js` : 84/84. `tests/indexnow_test.py` : OK.
+- `node --test tests/*.test.js` : 85/85 (après synchronisation avec `main`).
+  `tests/indexnow_test.py` : OK.
 - `scripts/social-links.js` idempotent sur la page.
 - Navigateur 1280 px et 390 px : aucun débordement horizontal, aucune erreur
   JavaScript, menu mobile ouvert puis fermé par Échap.
 - Mesures (avant → après) : paragraphe visible le plus long 35 → 20 mots ;
   hauteur mobile 13 366 → 8 861 px. Nombre total de mots visibles stable
   (632 → 622 sur ordinateur) car tous les liens de maillage sont gardés.
+
+## Corrections demandées par le Pilote technique (ACCUEIL-VISUEL-02 et 03)
+
+1. Branche synchronisée avec `main` (fusion, 18 commits repris).
+2. GA4 et suivi des conversions conservés : script GA4 d'origine et
+   `/js/contact-events.js?v=1` (appel, e-mail, WhatsApp), présent une fois.
+3. WhatsApp : tous les liens vers `https://wa.me/33755188937` (07 55 18 89 37),
+   QR code régénéré et vérifié au décodage. Les appels restent sur
+   06 09 10 90 69 (`tel:0609109069`).
+4. Performances mobiles (Lighthouse 12.8, mobile, gzip comme en production,
+   médiane de 3) : LCP 2,40 s (ancienne 2,78 s), CLS 0,001, TBT 0 ms,
+   score 98 (ancienne 96). Héros servi en 800 px sur mobile
+   (`refonte-salle-eau-combles-800.webp`). Interaction la plus lente
+   (Pixel 7, processeur ralenti ×4) : 104 ms à l'ouverture du menu.
+5. Contenus SEO de l'ancienne accueil gardés dans le HTML, dans des sections
+   dépliables : projets pris en charge (7 H3), métiers, services
+   complémentaires, garanties écrites, zones. Comparaison avec `main` :
+   aucun H2, H3 ni lien interne perdu.
+6. Tous les contrôles relancés (voir « Contrôles »).
+
+Note : `scripts/inline-css.py --check` signale un CSS inline ancien sur
+15 autres pages ; c'est déjà le cas sur `main`, hors de ce lot.
 
 ## Retour arrière
 
