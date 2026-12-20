@@ -50,7 +50,17 @@ def select_urls(changed, all_urls, bootstrap=False):
 def changed_files():
     result = subprocess.run(['git', 'diff', '--name-only', 'HEAD^', 'HEAD'], cwd=ROOT,
                             text=True, capture_output=True, check=True)
-    return result.stdout.splitlines()
+    changed = result.stdout.splitlines()
+    # Optional release scope. A trailer can only narrow the detected changes.
+    scope = subprocess.run(
+        ['git', 'log', '-1', '--format=%(trailers:key=IndexNow-Only,valueonly)'],
+        cwd=ROOT, text=True, capture_output=True, check=True
+    ).stdout.split()
+    if scope:
+        if not set(scope).issubset(changed) or not all(eligible_page(p) for p in scope):
+            raise ValueError('Invalid IndexNow release scope')
+        return scope
+    return changed
 
 
 def notify(urls, opener=urllib.request.urlopen):
