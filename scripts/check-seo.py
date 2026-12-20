@@ -177,6 +177,19 @@ def check(write=False, inventory=None):
     if write:
         import runpy
         runpy.run_path(str(ROOT / 'scripts/add-about-links.py'))['run']([path for path in public_paths() if '/' + path not in redirects])
+        # Include contact tracking once on every public page with the direct GA4 tag.
+        tag = '<script defer src="/js/contact-events.js?v=1"></script>'
+        for path in public_paths():
+            file = ROOT / path
+            html = file.read_text(encoding='utf-8')
+            if '/' + path in redirects or "gtag('config','G-S4F06V2C5C')" not in html:
+                continue
+            if 'src="/js/contact-events.js' not in html:
+                html = html.replace('js/main.js?v=2.0"', 'js/main.js?v=contacts1"').replace('js/main.js"', 'js/main.js?v=contacts1"')
+                html = html.replace('</body>', tag + '\n</body>', 1)
+                file.write_text(html, encoding='utf-8')
+            if html.count('src="/js/contact-events.js') != 1:
+                raise ValueError(f'Contact tracking missing or duplicated: {path}')
     pages = {path: Page(path) for path in public_paths()}
     active = [p for p in pages.values() if indexable(p, redirects)]
     errors = []
