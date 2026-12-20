@@ -1,0 +1,9 @@
+Polices auto-hébergées de la page d'accueil visuelle (décembre 2026).
+Sous-ensembles « latin » téléchargés depuis fonts.gstatic.com, aucun appel à Google Fonts depuis le site.
+
+- archivo-latin.woff2 : Archivo (graisses 400 à 700), Omnibus-Type.
+- cormorant-garamond-italic-latin.woff2 : Cormorant Garamond italique (500 à 600), Christian Thalmann.
+- ibm-plex-mono-500-latin.woff2 : IBM Plex Mono 500, IBM.
+
+Les trois polices sont distribuées sous SIL Open Font License 1.1 (https://openfontlicense.org).
+Le romain de Cormorant Garamond reste celui de /fonts/refonte/.
