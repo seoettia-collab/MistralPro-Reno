@@ -170,7 +170,7 @@ LAST_MODIFIED = {
     'index.html': '2026-12-26',
     'services.html': '2026-12-26',
     'services/peinture.html': '2026-12-13',
-    'services/platrerie.html': '2026-12-13',
+    'services/platrerie.html': '2026-12-26',
     'services/plomberie.html': '2026-12-26',
     'services/electricite.html': '2026-12-26',
 }
