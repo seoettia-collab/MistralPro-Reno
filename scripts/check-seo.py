@@ -130,6 +130,7 @@ LAST_MODIFIED = {
     'blog/renovation-plomberie-paris-17-2026.html': '2026-12-26',
     'blog/renovation-maison-ile-de-france-2026.html': '2026-12-26',
     'blog/renovation-electricite-paris-2026.html': '2026-12-26',
+    'blog/renovation-energetique-paris-2026-aides.html': '2026-12-26',
     'blog/renovation-cuisine-paris-2026.html': '2026-12-26',
     'blog/prix-renovation-salle-de-bain-paris-2026.html': '2026-12-26',
     'blog/prix-renovation-appartement-paris-2026.html': '2026-12-26',
