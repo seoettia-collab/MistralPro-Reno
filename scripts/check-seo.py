@@ -117,6 +117,7 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'renovation-paris-5.html': '2026-12-26',
     'travaux.html': '2026-12-26',
     'services/renovation-appartement.html': '2026-12-26',
     'renovation-paris-16.html': '2026-12-26',
@@ -141,9 +142,9 @@ LAST_MODIFIED = {
     'services/entretien-immeuble-syndic-paris.html': '2026-12-17',
     'services/permis-de-construire-declaration-prealable-de-travaux.html': '2026-12-17',
     'services/cuisine.html': '2026-12-26',
-    'degat-des-eaux-paris-14.html': '2026-12-13',
-    'degat-des-eaux-paris-17.html': '2026-12-13',
-    'degat-des-eaux-paris-8.html': '2026-12-13',
+    'degat-des-eaux-paris-14.html': '2026-12-26',
+    'degat-des-eaux-paris-17.html': '2026-12-26',
+    'degat-des-eaux-paris-8.html': '2026-12-26',
     'degat-des-eaux.html': '2026-12-26',
     'services/salle-de-bain.html': '2026-12-26',
     'services/copropriete.html': '2026-12-13',
@@ -163,9 +164,9 @@ LAST_MODIFIED = {
     'renovation-hauts-de-seine.html': '2026-12-12',
     'renovation-seine-saint-denis.html': '2026-12-12',
     'renovation-neuilly-sur-marne.html': '2026-12-26',
-    'renovation-boulogne-billancourt.html': '2026-12-12',
+    'renovation-boulogne-billancourt.html': '2026-12-26',
     'renovation-neuilly-sur-seine.html': '2026-12-12',
-    'renovation-levallois-perret.html': '2026-12-12',
+    'renovation-levallois-perret.html': '2026-12-26',
     'renovation-paris-8.html': '2026-12-12',
     'renovation-paris-17.html': '2026-12-26',
     'index.html': '2026-12-26',
