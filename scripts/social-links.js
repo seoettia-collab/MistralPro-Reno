@@ -20,7 +20,7 @@ const BLOCK=ind=>[ '<hr class="hr">',
  '  <p class="muted" style="max-width:52ch;margin:0 0 28px">Photos de chantiers, avant et après : retrouvez nos réalisations à Paris et en Île-de-France sur nos réseaux.</p>',
  '  <div class="actions" style="margin:0">'+btn(FB,'Mistral Pro Reno sur Facebook',SVG.fb,'Facebook')+btn(IG,'Mistral Pro Reno sur Instagram',SVG.ig,'Instagram')+'</div>',
  '</section>'].map(l=>ind+l).join('\n')+'\n';
-const SKIP=/^(googled[0-9a-f]+\.html|seo-dashboard\/|estimation-projet\.html|devis-travaux\/|merci\.html|node_modules\/)/;
+const SKIP=/^(googled[0-9a-f]+\.html|seo-dashboard\/|estimation-(?:projet|detaillee)\.html|devis-travaux\/|merci\.html|node_modules\/)/;
 function lineStart(s,i){return s.lastIndexOf('\n',i-1)+1;}
 function indentAt(s,i){const st=lineStart(s,i);return s.slice(st).match(/^[ \t]*/)[0];}
 function insertBeforeLine(s,i,text){const st=lineStart(s,i);return s.slice(0,st)+indentAt(s,i)+text+'\n'+s.slice(st);}

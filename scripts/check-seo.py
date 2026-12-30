@@ -117,6 +117,7 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'estimation-projet.html': '2026-12-30',
     'renovation-paris-5.html': '2026-12-26',
     'travaux.html': '2026-12-26',
     'services/renovation-appartement.html': '2026-12-26',

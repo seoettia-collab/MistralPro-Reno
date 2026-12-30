@@ -112,7 +112,7 @@ $('download-pdf').addEventListener('click',async function(){var saved=stored();i
   setTimeout(function(){URL.revokeObjectURL(url);},300000);track('estimation_pdf',{});}
  catch(e){error.textContent=e.message||'Téléchargement non confirmé.';}finally{busy=false;this.disabled=false;}});
 /* Abandon : dernière étape vue, envoyé une fois à la sortie si aucune demande confirmée. */
-var abandonSent=false;window.addEventListener('pagehide',function(){if(done||abandonSent||maxStep<1)return;abandonSent=true;track('estimation_abandon',{step:step,max_step:maxStep,transport_type:'beacon'});});
+var abandonSent=false,touched=false;['input','change','click'].forEach(function(n){form.addEventListener(n,function(ev){if(ev.isTrusted)touched=true;});});window.addEventListener('pagehide',function(){if(done||abandonSent||!touched)return;abandonSent=true;track('estimation_abandon',{step:step,max_step:maxStep,transport_type:'beacon'});});
 /* Choix de la page d'accueil (?projet=) */
 var landing={'extension':F.EXTENSION,'surelevation':F.EXTENSION,'peinture':'Peinture','platrerie':'Plaquiste','plomberie':'Plomberie','electricite':'Électricité','salle-de-bain':'Salle de bain','cuisine':'Cuisine','appartement':'Rénovation complète','maison':'Rénovation complète','maison-appartement':'Rénovation complète','renovation-complete':'Rénovation complète','amenagement':'Autres travaux'}[F.params(search).projet];
 if(F.params(search).projet==='surelevation')$('extension-kind').value='up';
