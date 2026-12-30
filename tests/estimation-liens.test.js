@@ -6,8 +6,8 @@ const root=path.join(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 
 test('chaque lien ?projet= du site coche un choix dans l’estimation',()=>{
-  const map=read('js/estimation-projet.js').match(/var landing=\{([^}]*)\}/)[1];
-  const known=new Set([...map.matchAll(/'([a-z-]+)':/g)].map(m=>m[1]));
+  const map=read('js/formulaire-v2.js').match(/const ARRIVEES = \{([\s\S]*?)\n  \};/)[1];
+  const known=new Set([...map.matchAll(/'?([a-z-]+)'?: \[/g)].map(m=>m[1]));
   const dirs=['.','services','blog','zh'];
   const used=new Set();
   for(const d of dirs)for(const f of fs.readdirSync(path.join(root,d)).filter(f=>f.endsWith('.html')))
