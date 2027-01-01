@@ -117,6 +117,11 @@ def indexable(page, redirects):
 
 # Only confirmed significant content changes. Leave undated pages alone.
 LAST_MODIFIED = {
+    'services/restauration-volets-bois.html': '2027-01-01',
+    'restauration-volets-saint-maur-des-fosses.html': '2027-01-01',
+    'restauration-volets-champigny-sur-marne.html': '2027-01-01',
+    'restauration-volets-le-perreux-sur-marne.html': '2027-01-01',
+    'restauration-volets-neuilly-plaisance.html': '2027-01-01',
     'estimation-projet.html': '2026-12-30',
     'renovation-paris-5.html': '2026-12-26',
     'travaux.html': '2026-12-26',
