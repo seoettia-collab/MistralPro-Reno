@@ -15,6 +15,7 @@ jobs:
 
       - name: Validate SEO and generate canonical sitemap
         run: |
+          python3 scripts/barre-menu.py
           python3 scripts/check-seo.py --write
           node --test tests/*.test.js
           python3 -B tests/indexnow_test.py
