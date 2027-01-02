@@ -18,7 +18,7 @@ test('seuls téléphone, code postal et ville sont obligatoires', () => {
 });
 test('référencement conservé : adresse, titre, description et un seul H1', () => {
   assert.match(html, /<title>Devis travaux gratuit à Paris et en Île-de-France \| Mistral Pro Reno<\/title>/);
-  assert.match(html, /name="description" content="Choisissez les travaux à réaliser à Paris et en Île-de-France/);
+  assert.match(html, /name="description" content="Choisissez les travaux à réaliser à Paris ou en Île-de-France/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.mistralpro-reno\.fr\/estimation-projet\.html"/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
   assert.doesNotMatch(html, /noindex/);
