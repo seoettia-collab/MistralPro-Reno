@@ -175,7 +175,7 @@ LAST_MODIFIED = {
     'renovation-levallois-perret.html': '2026-12-26',
     'renovation-paris-8.html': '2026-12-12',
     'renovation-paris-17.html': '2026-12-26',
-    'index.html': '2026-12-26',
+    'index.html': '2027-01-02',
     'services.html': '2026-12-26',
     'services/peinture.html': '2026-12-13',
     'services/platrerie.html': '2026-12-26',
