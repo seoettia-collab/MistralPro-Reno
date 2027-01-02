@@ -7,5 +7,5 @@ test('accueil : volets en avant, sujet principal inchangé', () => {
   const bloc = h.match(/<section[^>]*id="volets-apercu"[\s\S]*?<\/section>/)[0];
   assert.deepEqual([...bloc.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [U]);
   assert.match(bloc, /Visuel créé par IA/);
-  for (const zone of [/<nav class="mpr-nav"[\s\S]*?<\/nav>/, /<nav aria-label="Menu mobile"[\s\S]*?<\/nav>/, /<footer[\s\S]*?<\/footer>/]) assert.ok(h.match(zone)[0].includes(`href="${U}"`));
+  for (const zone of [/<nav class="mb-liens"[\s\S]*?<\/nav>/, /<nav class="mb-menu__liens"[\s\S]*?<\/nav>/, /<footer[\s\S]*?<\/footer>/]) assert.ok(h.match(zone)[0].includes(`href="${U}"`));
 });

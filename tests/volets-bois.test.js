@@ -9,7 +9,7 @@ test('rien de l’aperçu, aucun engagement non validé', () => {
 test('menu, pied de page, mesure et une seule barre fixe', () => {
   for (const f of PAGES) {
     const h = read(f);
-    for (const s of ['class="mpr-header"', 'class="mpr-footer" id="contact"', "gtag('config','G-S4F06V2C5C')"]) assert.ok(h.includes(s), f + ' ' + s);
+    for (const s of ['<header class="mb"', 'class="mpr-footer" id="contact"', "gtag('config','G-S4F06V2C5C')"]) assert.ok(h.includes(s), f + ' ' + s);
     assert.equal(h.split('src="/js/contact-events.js').length, 2, f);
     assert.equal(h.split('id="barre"').length, 2, f); assert.doesNotMatch(h, /mpr-callbar|mpr-wa-fab/, f);
     assert.deepEqual([...new Set(h.match(/wa\.me\/\d+/g))], ['wa.me/33755188937'], f);

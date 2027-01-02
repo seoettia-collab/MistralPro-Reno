@@ -46,6 +46,12 @@ Le déploiement est **automatique** via GitHub Actions :
 
 ---
 
+## 🧭 Barre de menu
+
+Une seule barre pour tout le site : modifier `css/barre-menu.css` ou `scripts/barre-menu.py`, puis lancer `python3 scripts/barre-menu.py`. Ne pas modifier la barre à la main dans les pages.
+
+---
+
 ## 📊 Tracking
 
 | Service | ID |
