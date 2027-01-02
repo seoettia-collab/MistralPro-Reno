@@ -4,7 +4,7 @@ const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(r
 const PAGES = ['services/restauration-volets-bois.html', 'restauration-volets-saint-maur-des-fosses.html', 'restauration-volets-champigny-sur-marne.html', 'restauration-volets-le-perreux-sur-marne.html', 'restauration-volets-neuilly-plaisance.html'];
 const js = read('js/volets-bois.js');
 test('rien de l’aperçu, aucun engagement non validé', () => {
-  for (const f of PAGES) assert.doesNotMatch(read(f), /noindex|aperçu de travail|prototype|simulation|à l[’']étude|atelier|garantie de durée|TVA|claude/i, f);
+  for (const f of PAGES) assert.doesNotMatch(read(f), /noindex|aperçu de travail|prototype|simulation|à l[’']étude|atelier(?! partenaire)|garantie de durée|TVA|claude/i, f);
 });
 test('menu, pied de page, mesure et une seule barre fixe', () => {
   for (const f of PAGES) {
@@ -27,4 +27,11 @@ test('demande : même réception que le formulaire du site, conversion après le
   assert.ok(js.indexOf('await transmettre(id)') < js.indexOf('M.demandeRecue(id'));
   assert.match(js, /recu\.stored === true && recu\.receipt === id/);
   assert.match(js, /if \(M\.test\) corps\.test = true/);
+});
+test('réponses du Gérant dans la FAQ, visibles et structurées', () => {
+  for (const f of PAGES) {
+    const n = t => t.replace(/\u00a0|&nbsp;/g, ' '), h = n(read(f)), faq = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x => x['@type'] === 'FAQPage').mainEntity;
+    assert.ok(faq.some(q => /sur place ou en atelier partenaire, sous la coordination unique de Mistral Pro Reno/.test(q.acceptedAnswer.text)), f);
+    for (const q of faq) assert.ok(h.includes(n(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)), f + ' ' + q.name);
+  }
 });
