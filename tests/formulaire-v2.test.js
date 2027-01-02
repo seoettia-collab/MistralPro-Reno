@@ -17,7 +17,8 @@ test('seuls téléphone, code postal et ville sont obligatoires', () => {
   assert.deepEqual(requis, ['telephone', 'code_postal', 'ville']);
 });
 test('référencement conservé : adresse, titre, description et un seul H1', () => {
-  assert.match(html, /<title>Simulateur de travaux gratuit : prix de vos travaux à Paris<\/title>/);
+  assert.match(html, /<title>Devis travaux gratuit à Paris et en Île-de-France \| Mistral Pro Reno<\/title>/);
+  assert.match(html, /name="description" content="Choisissez les travaux à réaliser à Paris et en Île-de-France/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.mistralpro-reno\.fr\/estimation-projet\.html"/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
   assert.doesNotMatch(html, /noindex/);
