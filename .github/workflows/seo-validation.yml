@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/barre-menu.py
       - run: python3 scripts/check-seo.py --write
       - run: node --test tests/*.test.js
       - run: python3 -B tests/indexnow_test.py
